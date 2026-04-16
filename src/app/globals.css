@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 35 33% 98%;
+  --foreground: 220 15% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 15% 18%;
+  --primary: 199 72% 33%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 60% 92%;
+  --secondary-foreground: 220 15% 22%;
+  --muted: 35 30% 94%;
+  --muted-foreground: 220 10% 40%;
+  --accent: 30 95% 90%;
+  --accent-foreground: 215 30% 23%;
+  --destructive: 0 75% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 24% 85%;
+  --input: 30 24% 85%;
+  --ring: 199 72% 33%;
+  --radius: 0.75rem;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255, 223, 149, 0.2), transparent 28%),
+    radial-gradient(circle at 90% 0%, rgba(82, 176, 255, 0.14), transparent 25%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 252, 247, 0.95));
+  min-height: 100vh;
+}

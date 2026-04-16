@@ -1,0 +1,175 @@
+[
+  {
+    "id": "great-lakes-cheese-general-rule",
+    "entry_type": "policy_rule",
+    "product_name": "Great Lakes cheese general rule",
+    "brand": "Great Lakes Cheese",
+    "category": "cheese",
+    "status": "conditional",
+    "conditions": [
+      "Approved for most Great Lakes cheeses unless the cheese style is Jarlsberg Swiss, Parmesan, Romano, Provolone, Asiago, Fontina, Feta, or Blue.",
+      "Pasteurized processed cheeses may contain animal rennet and should not be treated as approved without product-specific verification."
+    ],
+    "notes": "Scholar note says most Great Lakes cheeses are acceptable, but several traditional or processed styles remain exceptions because of animal rennet risk.",
+    "evidence": [
+      {
+        "snippet": "All Great Lakes cheese are halal except for Jarlsberg Swiss, Parmesan, Romano, Provolone, Asiago, Fontina, Feta, Blue, and any pasteurized processed cheese may contain animal rennet.",
+        "source_type": "scholar_note",
+        "source_name": "Product Status PDF"
+      }
+    ],
+    "tags": ["enzymes", "rennet", "cheese", "processed cheese", "policy"],
+    "created_at": null
+  },
+  {
+    "id": "organic-valley-american-cheese",
+    "entry_type": "product",
+    "product_name": "Organic Valley American Cheese",
+    "brand": "Organic Valley",
+    "category": "cheese",
+    "status": "approved",
+    "conditions": [],
+    "notes": "Scholar guidance in the PDF explicitly says Organic Valley American cheese is good.",
+    "evidence": [
+      {
+        "snippet": "Organic valley american cheese is good.",
+        "source_type": "scholar_note",
+        "source_name": "Product Status PDF"
+      }
+    ],
+    "tags": ["american cheese", "cheese", "approved"],
+    "created_at": null
+  },
+  {
+    "id": "sargento-natural-american-sliced-cheese",
+    "entry_type": "product",
+    "product_name": "Sargento Natural American Sliced Cheese",
+    "brand": "Sargento",
+    "category": "cheese",
+    "status": "approved",
+    "conditions": [
+      "Approval applies to the natural American sliced cheese product, not Sargento pasteurized processed American cheese."
+    ],
+    "notes": "Manufacturer reply in the PDF says the Natural American product contains microbial enzymes. Scholar follow-up says natural American is good.",
+    "evidence": [
+      {
+        "snippet": "Our Natural American contains microbial enzymes.",
+        "source_type": "manufacturer_reply",
+        "source_name": "Sargento consumer response"
+      },
+      {
+        "snippet": "Person: what about it's natural American cheese Scholar: then it's good.",
+        "source_type": "scholar_note",
+        "source_name": "Product Status PDF"
+      }
+    ],
+    "tags": ["enzymes", "microbial", "american cheese", "sliced cheese"],
+    "created_at": null
+  },
+  {
+    "id": "sargento-processed-american-cheese-rule",
+    "entry_type": "policy_rule",
+    "product_name": "Pasteurized processed American cheese rule",
+    "brand": "Sargento",
+    "category": "cheese",
+    "status": "conditional",
+    "conditions": [
+      "Treat pasteurized processed American cheese as high risk for animal-derived enzymes or rennet.",
+      "Natural American cheese is not automatically covered by this rule."
+    ],
+    "notes": "Scholar guidance says Sargento, Dutch Farms, and Happy Farms pasteurized processed American cheese use animal-derived enzymes.",
+    "evidence": [
+      {
+        "snippet": "None of these are good. Sargento, Dutch Farms, Happy Farms all use animal derived enzymes for their pasteurized processed American cheese.",
+        "source_type": "scholar_note",
+        "source_name": "Product Status PDF"
+      }
+    ],
+    "tags": ["processed cheese", "animal rennet", "american cheese", "policy"],
+    "created_at": null
+  },
+  {
+    "id": "kraft-mac-and-cheese-dinner",
+    "entry_type": "product",
+    "product_name": "Kraft Mac and Cheese Dinner",
+    "brand": "Kraft",
+    "category": "snack",
+    "status": "disapproved",
+    "conditions": [],
+    "notes": "Listed in the PDF under disapproved products.",
+    "evidence": [
+      {
+        "snippet": "Disapproved products: Kraft Mac and cheese dinner.",
+        "source_type": "scholar_note",
+        "source_name": "Product Status PDF"
+      }
+    ],
+    "tags": ["mac and cheese", "disapproved", "cheese powder"],
+    "created_at": null
+  },
+  {
+    "id": "cheetos-crunchy-cheese-flavored-snacks",
+    "entry_type": "product",
+    "product_name": "Cheetos Crunchy Cheese Flavored Snacks",
+    "brand": "Cheetos",
+    "category": "snack",
+    "status": "disapproved",
+    "conditions": [],
+    "notes": "Listed in the PDF under disapproved products.",
+    "evidence": [
+      {
+        "snippet": "Disapproved products: Cheetos Crunchy Cheese Flavored Snacks.",
+        "source_type": "scholar_note",
+        "source_name": "Product Status PDF"
+      }
+    ],
+    "tags": ["snack", "cheese powder", "disapproved"],
+    "created_at": null
+  },
+  {
+    "id": "lee-kum-kee-vegan-oyster-flavored-sauce",
+    "entry_type": "product",
+    "product_name": "Lee Kum Kee Vegan Oyster Flavored Sauce",
+    "brand": "Lee Kum Kee",
+    "category": "condiment",
+    "status": "approved",
+    "conditions": [],
+    "notes": "The PDF lists it as a halal oyster sauce alternative.",
+    "evidence": [
+      {
+        "snippet": "Halal oyster sauce: Lee Kum Kee Vegan Oyster-Flavored Sauce for Stir-Fry.",
+        "source_type": "scholar_note",
+        "source_name": "Product Status PDF"
+      }
+    ],
+    "tags": ["oyster sauce", "vegan", "approved"],
+    "created_at": null
+  },
+  {
+    "id": "grande-cheese-enzyme-policy",
+    "entry_type": "policy_rule",
+    "product_name": "Grande cheese enzyme source policy",
+    "brand": "Grande Cheese",
+    "category": "cheese",
+    "status": "conditional",
+    "conditions": [
+      "Grande Mozzarella, Fumella, Fior di Latte, Avorio, Ricotta, Fresh Curd, Asiago, and Parmesan use non-animal clotting agent.",
+      "Grande Romano, Provolone, Aged Provolone, 50/50 blends, Mozzarella Provolone Mild blends, and Mozzarella Cheddar blends use animal-source enzymes."
+    ],
+    "notes": "Manufacturer website excerpt in the PDF differentiates Grande cheeses by enzyme source.",
+    "evidence": [
+      {
+        "snippet": "Grande uses a clotting agent that is of non-animal origin to produce Grande Mozzarella, Fumella, Fior di Latte, Avorio, Ricotta, Fresh Curd, Asiago and Parmesan.",
+        "source_type": "website",
+        "source_name": "Grande Cheese website excerpt"
+      },
+      {
+        "snippet": "Grande Romano, Provolone, Aged Provolone, 50/50 Blends, Mozzarella Provolone Mild Blends and Mozzarella Cheddar Blends do contain enzymes from animal sources.",
+        "source_type": "website",
+        "source_name": "Grande Cheese website excerpt"
+      }
+    ],
+    "tags": ["enzymes", "rennet", "grande", "policy", "animal-derived"],
+    "created_at": null
+  }
+]
