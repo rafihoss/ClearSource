@@ -1,27 +1,25 @@
 "use server";
 
-import { ImageType, InquiryStatus, ManufacturerReplySource, SubmissionStatus } from "@prisma/client";
+import { auth } from "@clerk/nextjs/server";
+import { InquiryStatus, ManufacturerReplySource, SubmissionStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
+import { isClerkConfigured } from "@/lib/clerk";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
 import { recordSubmissionEvent } from "@/lib/services/audit";
-import { triggerSubmissionPipeline } from "@/lib/services/pipeline";
 import { addManufacturerReply } from "@/lib/services/replies";
 import { enforceSubmissionRateLimit } from "@/lib/services/rate-limit";
-import { createSubmission } from "@/lib/services/submissions";
+import { createProductReviewRequest } from "@/lib/services/submissions";
 
-const imageSchema = z.object({
-  imageUrl: z.string().min(1),
-  imageType: z.nativeEnum(ImageType),
-  originalFileName: z.string().min(1),
-});
+type ReviewRequestState = {
+  productName: string;
+  error?: string;
+  success?: boolean;
+};
 
-const createSubmissionSchema = z.object({
-  userMessage: z.string().max(800).optional(),
-  images: z.array(imageSchema).min(1).max(3),
-});
+const productNameSchema = z.string().trim().min(1).max(160);
 
 const submissionIdSchema = z.object({
   submissionId: z.string().min(1),
@@ -33,27 +31,27 @@ const replySchema = z.object({
   fromEmail: z.string().email().optional().or(z.literal("")),
 });
 
-export async function createSubmissionAction(input: unknown) {
-  const user = await getCurrentUser();
-  enforceSubmissionRateLimit(user.id);
+export async function requestProductReviewAction(
+  _previousState: ReviewRequestState,
+  formData: FormData,
+): Promise<ReviewRequestState> {
+  const productName = productNameSchema.safeParse(formData.get("productName"));
+  if (!productName.success) {
+    return { productName: "", error: "Enter a product name of up to 160 characters." };
+  }
 
-  const parsed = createSubmissionSchema.parse(input);
+  if (isClerkConfigured()) {
+    await auth.protect();
+  }
 
-  const submission = await createSubmission({
-    userId: user.id,
-    userMessage: parsed.userMessage,
-    images: parsed.images,
-  });
-
-  await recordSubmissionEvent({
-    submissionId: submission.id,
-    eventType: "user_created_submission",
-    message: "User created a new submission.",
-  });
-
-  triggerSubmissionPipeline(submission.id);
-  revalidatePath("/dashboard");
-  return { submissionId: submission.id };
+  try {
+    const user = await getCurrentUser();
+    enforceSubmissionRateLimit(user.id);
+    await createProductReviewRequest(user.id, productName.data);
+    return { productName: productName.data, success: true };
+  } catch {
+    return { productName: productName.data, error: "Could not submit your request. Try again in a moment." };
+  }
 }
 
 export async function markInquirySentByUserAction(input: unknown) {

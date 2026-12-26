@@ -7,6 +7,7 @@ import { setVerdictAction } from "@/lib/actions/admin";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { halalStatusLabel } from "@/lib/constants";
 
 export function VerdictForm({
   submissionId,
@@ -17,7 +18,9 @@ export function VerdictForm({
   defaultStatus?: VerdictStatus;
   defaultRationale?: string;
 }) {
-  const [status, setStatus] = useState<VerdictStatus>(defaultStatus ?? VerdictStatus.NEEDS_MORE_INFO);
+  const [status, setStatus] = useState<VerdictStatus>(
+    defaultStatus && defaultStatus !== VerdictStatus.PENDING ? defaultStatus : VerdictStatus.NEEDS_MORE_INFO,
+  );
   const [rationale, setRationale] = useState(defaultRationale ?? "");
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -40,15 +43,16 @@ export function VerdictForm({
   return (
     <div className="space-y-3">
       <div className="space-y-2">
-        <Label>Final verdict</Label>
+        <Label htmlFor="halal-status">Halal status</Label>
         <select
+          id="halal-status"
           className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
           value={status}
           onChange={(event) => setStatus(event.target.value as VerdictStatus)}
         >
-          <option value={VerdictStatus.APPROVED}>approved</option>
-          <option value={VerdictStatus.DISAPPROVED}>disapproved</option>
-          <option value={VerdictStatus.NEEDS_MORE_INFO}>needs_more_info</option>
+          <option value={VerdictStatus.APPROVED}>{halalStatusLabel(VerdictStatus.APPROVED)}</option>
+          <option value={VerdictStatus.DISAPPROVED}>{halalStatusLabel(VerdictStatus.DISAPPROVED)}</option>
+          <option value={VerdictStatus.NEEDS_MORE_INFO}>{halalStatusLabel(VerdictStatus.NEEDS_MORE_INFO)}</option>
         </select>
       </div>
       <div className="space-y-2">

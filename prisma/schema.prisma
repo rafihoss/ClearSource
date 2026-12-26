@@ -123,7 +123,7 @@ model ExtractedProductData {
   productName            String
   brand                  String?
   ingredientsRaw         String
-  upc                    String?
+  upc                    String?    @ignore
   distributorName        String?
   visibleContactInfo     String?
   flaggedIngredients     String[]
@@ -215,7 +215,7 @@ model KnowledgeBaseEntry {
   notes       String
   evidence    Json
   tags        String[]
-  upc         String?
+  upc         String?                  @ignore
   createdAt   DateTime?
   insertedAt  DateTime                 @default(now())
   updatedAt   DateTime                 @updatedAt

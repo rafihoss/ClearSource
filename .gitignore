@@ -2,11 +2,12 @@ node_modules
 .next
 dist
 coverage
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env*
+!.env.example
+*.pdf
+*.xlsx
+/ClearSource-Project-Overview.md
+/data/verified_products.json
 *.log
 *.tsbuildinfo
 prisma/dev.db

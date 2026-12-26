@@ -7,7 +7,7 @@ const rules: Array<{ ingredient: string; explanation: string }> = [
   {
     ingredient: "enzymes",
     explanation:
-      "Enzymes in cheese can be microbial, plant-based, or animal-derived, so scholars usually require clarification.",
+      "Enzymes in cheese can be microbial, plant-based, or animal-derived, so researchers usually require clarification.",
   },
   {
     ingredient: "rennet",

@@ -27,9 +27,17 @@ export const statusTimeline: SubmissionStatus[] = [
   SubmissionStatus.VERDICT_SET,
 ];
 
-export const verdictLabel: Record<VerdictStatus, string> = {
-  APPROVED: "approved",
-  DISAPPROVED: "disapproved",
-  NEEDS_MORE_INFO: "needs more info",
-  PENDING: "pending",
-};
+export function halalStatusLabel(status: string) {
+  switch (status.toUpperCase()) {
+    case "APPROVED":
+      return "Halal";
+    case "DISAPPROVED":
+      return "Not halal";
+    default:
+      return "Doubtful";
+  }
+}
+
+export function verdictHalalStatus(status?: VerdictStatus) {
+  return status && status !== VerdictStatus.PENDING ? halalStatusLabel(status) : null;
+}

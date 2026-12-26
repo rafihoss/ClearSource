@@ -1,11 +1,11 @@
 import { KnowledgeBaseEntryType, KnowledgeBaseStatus, ProductCategory } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { normalizeProductName, productDisplayName } from "@/lib/product-name";
 
 type RagInput = {
   productName: string;
   brand?: string | null;
-  upc?: string | null;
   ingredientsRaw: string;
 };
 
@@ -38,16 +38,18 @@ export async function retrieveKnowledgeBaseMatches(
   const productTokens = tokenize(input.productName);
   const brandTokens = tokenize(input.brand ?? "");
   const ingredientTokens = tokenize(input.ingredientsRaw);
+  const inputName = normalizeProductName(productDisplayName(input.productName, input.brand));
+  const exactEntries = entries.filter(
+    (entry) =>
+      entry.entryType === KnowledgeBaseEntryType.PRODUCT &&
+      normalizeProductName(productDisplayName(entry.productName, entry.brand)) === inputName,
+  );
+  const exactEntryId = exactEntries.length === 1 ? exactEntries[0].id : undefined;
 
   return entries
     .map((entry) => {
       let score = 0;
       const matchedFields: string[] = [];
-
-      if (input.upc && entry.upc && input.upc === entry.upc) {
-        score += 1;
-        matchedFields.push("upc");
-      }
 
       const productOverlap = overlapScore(productTokens, tokenize(entry.productName));
       if (productOverlap > 0) {
@@ -73,7 +75,11 @@ export async function retrieveKnowledgeBaseMatches(
         matchedFields.push("notes");
       }
 
-      const boundedScore = Math.min(score, 1);
+      const exactMatch = entry.id === exactEntryId;
+      if (exactMatch) {
+        matchedFields.unshift("exact_product_name");
+      }
+      const boundedScore = exactMatch ? 1 : Math.min(score, 0.99);
 
       return {
         knowledgeBaseId: entry.id,
@@ -99,17 +105,7 @@ export async function retrieveKnowledgeBaseMatches(
 }
 
 export function isVerifiedMatch(results: RagResult[]) {
-  const top = results[0];
-
-  if (!top) {
-    return false;
-  }
-
-  if (top.matchedFields.includes("upc")) {
-    return true;
-  }
-
-  return top.score >= 0.48;
+  return results[0]?.matchedFields.includes("exact_product_name") ?? false;
 }
 
 function tokenize(value: string) {

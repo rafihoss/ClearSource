@@ -1,144 +1,34 @@
-# ClearSource MVP
+# ClearSource
 
-ClearSource is an MVP web app for ingredient verification workflows where users upload product packaging photos, the app checks a verified product knowledge base first, and only drafts a manufacturer inquiry when the product still needs clarification.
+ClearSource helps shoppers check the origin of rennet and enzymes in U.S. cheese and foods made with cheese. Search by the name on the package and select the exact variant when several products match. A catalog result shows the classification, the reason, and public source links. A missing or unresolved product can be submitted for review.
 
-## Current Workflow
+## Run locally
 
-1. User uploads 1-3 product images and submits a case.
-2. The app runs mocked extraction to pull product name, brand, ingredients, UPC, and visible contact info.
-3. The app runs a retrieval step against the verified product knowledge base.
-4. If a verified match is found, the user sees the matched status and supporting evidence.
-5. If no verified match is found, the app:
-   - flags doubtful ingredients with explanations
-   - discovers contact email options
-   - drafts a manufacturer inquiry email
-   - gives the user send-it-yourself tools (`copy`, `mailto`, Gmail compose link)
-6. The user pastes the manufacturer reply back into the app.
-7. Admin reviews the case and sets the final verdict.
+Install dependencies and start the app from the repository root.
 
-Important rules:
-- The app does not auto-approve or auto-disapprove products.
-- The app does not auto-send manufacturer emails.
-- Final verdict is always human/admin.
-
-## Tech Stack
-
-- Next.js 16 App Router
-- TypeScript
-- Tailwind CSS
-- Prisma ORM + PostgreSQL
-- Clerk authentication
-- Mocked extraction, contact lookup, retrieval scoring, and reply summarization
-
-## Setup
-
-1. Install dependencies:
-```bash
+```sh
 npm install
-```
-
-2. Create environment file:
-```bash
-cp .env.example .env
-```
-
-3. Configure `.env`:
-- `DATABASE_URL`
-- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
-- `CLERK_SECRET_KEY`
-- Optional local fallback: `DEMO_USER_EMAIL`
-
-4. Generate Prisma client and run migrations:
-```bash
-npm run prisma:generate
-npm run prisma:migrate -- --name init
-```
-
-5. Seed sample data and knowledge base entries:
-```bash
-npm run prisma:seed
-```
-
-6. Start the app:
-```bash
 npm run dev
 ```
 
-## Verified Product Data
+Open [http://localhost:3000](http://localhost:3000). Guest search reads the catalog included in the repository.
 
-Source files:
-- PDF source: `data/products-status.pdf`
-- Parsed import file: `data/verified_products.json`
+To use review requests locally, copy `.env.example` to `.env` and set `DATABASE_URL` to your development PostgreSQL database. Configure Clerk for signed-in requests or use the local demo account. Generate the client, apply migrations, and create the optional local demo accounts with these commands.
 
-The JSON file contains normalized verified product and policy-rule records with:
-- product metadata
-- approved/disapproved/conditional/unknown status
-- notes
-- evidence snippets
-- tags
+```sh
+npm run prisma:generate
+npx prisma migrate deploy
+npm run prisma:seed
+```
 
-The seed script imports `data/verified_products.json` into the database as `KnowledgeBaseEntry` records.
+## Catalog and evaluation
 
-## RAG Design
+- [Product Observations CSV](data/product-observations.csv) is the product catalog used by guest search. Its status describes rennet or enzyme origin.
+- The [EDA runner](data/eda/analyze.py) summarizes coverage and search behavior. Run it with `python data/eda/analyze.py`.
+- The [guest benchmark runner](data/benchmark/v2/run.py) exercises the running app with a local case file. Benchmark answer keys and generated results live outside the published catalog.
 
-This MVP uses a retrieval service interface with deterministic matching rather than embeddings.
+## Current and planned work
 
-Current matching order:
-- exact UPC match when available
-- fuzzy overlap on product name
-- fuzzy overlap on brand
-- overlap on ingredient/tags/notes
+Guest search, sourced catalog results, and review requests are available now. The planned missing-product flow starts with public manufacturer research and can guide a shopper to a support email or contact form when the ingredient answer is unavailable. The [decisions](docs/decisions/README.md) describe the scope and evaluation approach.
 
-The app stores top retrieval matches per submission so the UI can show:
-- matched knowledge base entry
-- score
-- why it matched
-- evidence snippets and sources
-
-The schema also includes a knowledge-base embedding model so embeddings/pgvector can be added later without changing the surrounding workflow.
-
-## Main App Surfaces
-
-- `/` landing page
-- `/dashboard` user dashboard
-- `/submissions/new` new submission
-- `/submissions/[id]` submission detail
-- `/admin` admin dashboard
-- `/admin/submissions/[id]` admin review
-
-## Current Status Model
-
-- `received`
-- `extracted`
-- `rag_checked`
-- `verified_match_found`
-- `needs_inquiry`
-- `inquiry_drafted`
-- `awaiting_user_send`
-- `awaiting_reply`
-- `under_review`
-- `verdict_set`
-- `failed`
-
-## Seeded Demo Cases
-
-- verified cheese case with enzyme ambiguity and KB evidence
-- no-match case that generates a user-sent inquiry draft
-- conditional processed-cheese rule
-- disapproved snack examples
-- admin-review case with pasted manufacturer reply
-
-## What Is Still Mocked
-
-- OCR / vision extraction
-- contact lookup
-- similarity retrieval scoring
-- embeddings / pgvector search
-- reply summarization
-- persistent image storage
-- inbound email parsing
-
-## Documentation
-
-- ADRs: `docs/decisions/`
-- Reflections: `docs/reflections/`
+- [Week 1 reflection](docs/reflections/week1.md)

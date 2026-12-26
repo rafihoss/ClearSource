@@ -1,30 +1,21 @@
-import { ImageType, SubmissionStatus } from "@prisma/client";
+import { SubmissionStatus } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
 
-type CreateSubmissionInput = {
-  userId: string;
-  userMessage?: string;
-  images: Array<{
-    imageUrl: string;
-    imageType: ImageType;
-    originalFileName: string;
-  }>;
-};
-
-export async function createSubmission(input: CreateSubmissionInput) {
+export async function createProductReviewRequest(userId: string, productName: string) {
   return prisma.submission.create({
     data: {
-      userId: input.userId,
-      userMessage: input.userMessage,
+      userId,
+      userMessage: productName,
       status: SubmissionStatus.RECEIVED,
-      images: {
-        create: input.images,
+      events: {
+        create: {
+          eventType: "product_review_requested",
+          message: "User requested a product review.",
+        },
       },
     },
-    include: {
-      images: true,
-    },
+    select: { id: true },
   });
 }
 

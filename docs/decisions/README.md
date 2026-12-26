@@ -1,19 +1,9 @@
-# Architecture Decision Records
+# Architecture decision records
 
-This folder stores ADRs (Architecture Decision Records) for major technical decisions.
+The restarted ClearSource project begins at ADR 001. Accepted records describe the current architecture. Proposed records describe the planned workflow.
 
-Format for each ADR:
-- Status
-- Context
-- Decision
-- Consequences
-- Optional: Alternatives considered
-
-Naming convention:
-- Use numbered files: `ADR-001.md`, `ADR-002.md`, `ADR-003.md`, etc.
-- Every new decision gets the next number.
-
-Current ADRs:
-- `ADR-001.md`: Service-layer submission automation
-- `ADR-002.md`: Admin remains final decision authority
-- `ADR-003.md`: Remove automated email sending; add RAG knowledge base + user-sent inquiry flow
+| Record | Status | Decision |
+| --- | --- | --- |
+| [ADR 001](ADR-001.md) | Accepted | One public product catalog and exact-variant lookup |
+| [ADR 002](ADR-002.md) | Proposed | Research an uncataloged product before suggesting outreach |
+| [ADR 003](ADR-003.md) | Proposed | Evaluate each stage of product research and outreach |

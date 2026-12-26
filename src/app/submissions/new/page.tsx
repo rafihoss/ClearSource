@@ -1,16 +1,16 @@
 import { NewSubmissionForm } from "@/components/submissions/new-submission-form";
 
-export const dynamic = "force-dynamic";
+export default async function NewSubmissionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ name?: string | string[] }>;
+}) {
+  const { name } = await searchParams;
 
-export default function NewSubmissionPage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-semibold">Create new submission</h1>
-      <p className="text-sm text-muted-foreground">
-        Upload product photos and submit. The app will check the verified knowledge base first,
-        then generate a user-send inquiry draft only if more clarification is needed.
-      </p>
-      <NewSubmissionForm />
-    </div>
+    <section className="mx-auto max-w-2xl space-y-5 rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+      <h1 className="text-2xl font-semibold">Request a product review</h1>
+      <NewSubmissionForm defaultName={typeof name === "string" ? name.trim().slice(0, 160) : ""} />
+    </section>
   );
 }

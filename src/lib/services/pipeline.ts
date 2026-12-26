@@ -62,7 +62,6 @@ export async function runSubmissionPipeline(submissionId: string) {
     const ragResults = await retrieveKnowledgeBaseMatches({
       productName: extraction.productName,
       brand: extraction.brand,
-      upc: extraction.upc,
       ingredientsRaw: extraction.ingredientsRaw,
     });
 

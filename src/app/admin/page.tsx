@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { StatusBadge } from "@/components/submissions/status-badge";
+import { verdictHalalStatus } from "@/lib/constants";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllSubmissionsForAdmin } from "@/lib/data";
 import { requireAdmin } from "@/lib/session";
@@ -14,12 +15,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Admin dashboard</h1>
-        <p className="text-sm text-muted-foreground">
-          Review extraction output, verified KB matches, user-pasted replies, and final verdicts.
-        </p>
-      </div>
+      <h1 className="text-2xl font-semibold">Product review requests</h1>
 
       <Card>
         <CardHeader>
@@ -33,8 +29,7 @@ export default async function AdminDashboardPage() {
                   <th className="pb-2">Date</th>
                   <th className="pb-2">User</th>
                   <th className="pb-2">Product</th>
-                  <th className="pb-2">Status</th>
-                  <th className="pb-2">Verdict</th>
+                  <th className="pb-2">Halal status</th>
                   <th className="pb-2"></th>
                 </tr>
               </thead>
@@ -44,12 +39,9 @@ export default async function AdminDashboardPage() {
                     <td className="py-3">{formatDate(submission.createdAt)}</td>
                     <td className="py-3">{submission.user.email}</td>
                     <td className="py-3">
-                      {submission.extractedData?.productName ?? "Pending extraction"}
+                      {submission.extractedData?.productName ?? submission.userMessage ?? "Product name unavailable"}
                     </td>
-                    <td className="py-3">
-                      <StatusBadge status={submission.status} />
-                    </td>
-                    <td className="py-3">{submission.verdict?.status.toLowerCase() ?? "pending"}</td>
+                    <td className="py-3">{verdictHalalStatus(submission.verdict?.status) ?? "pending"}</td>
                     <td className="py-3 text-right">
                       <Link
                         href={`/admin/submissions/${submission.id}`}
@@ -60,6 +52,9 @@ export default async function AdminDashboardPage() {
                     </td>
                   </tr>
                 ))}
+                {submissions.length === 0 && (
+                  <tr><td colSpan={5} className="py-4 text-muted-foreground">No review requests yet.</td></tr>
+                )}
               </tbody>
             </table>
           </div>
