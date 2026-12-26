@@ -2,6 +2,8 @@
 
 ClearSource helps shoppers check the origin of rennet and enzymes in U.S. cheese and foods made with cheese. Search by the name on the package and select the exact variant when several products match. A catalog result shows the classification, the reason, and public source links. A missing or unresolved product can be submitted for review.
 
+Read the [project overview](ClearSource-Project-Overview.md) for scope and the [understanding guide](understanding.md) for how the app, data, and evaluation fit together.
+
 ## Run locally
 
 Install dependencies and start the app from the repository root.
