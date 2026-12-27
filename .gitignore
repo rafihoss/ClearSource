@@ -6,6 +6,7 @@ coverage
 !.env.example
 *.pdf
 *.xlsx
+/understanding.md
 /data/verified_products.json
 *.log
 *.tsbuildinfo

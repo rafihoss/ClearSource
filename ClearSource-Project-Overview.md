@@ -63,4 +63,4 @@ Report counts and denominators by stage and end-to-end. A retrieved page, extrac
 | Shopper-facing rennet and enzyme findings, cited reasons, private reviewer queue, and audit history | Add separately reviewed halal suitability, certification, vegetarian suitability, and vegan suitability when supported. |
 | Guided evidence review using supplied material | Review the workbook links and distinguish ingredient panels, direct manufacturer statements, reproduced replies, and reference lists. Include component-level findings and evidence gaps before publication. |
 
-See [understanding.md](understanding.md) for the current implementation, data flow, evaluation results, and operating instructions. The [architecture decisions](docs/decisions/README.md) record the choices behind the current milestone and next workflow.
+The [architecture decisions](docs/decisions/README.md) record the choices behind the current milestone and next workflow.
